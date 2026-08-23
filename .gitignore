@@ -1,0 +1,16 @@
+# Local config and secrets — never committed.
+tether.conf
+*.token
+.env
+
+# Built binaries.
+/tether-bridge
+/bridge/tether-bridge
+
+# Runtime state: request files, locks, pids, journals.
+/run/
+*.jsonl.lock
+
+# Editor / OS noise.
+*.swp
+.DS_Store

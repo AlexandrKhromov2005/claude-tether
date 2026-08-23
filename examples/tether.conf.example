@@ -1,0 +1,36 @@
+# claude-tether configuration. Copy to ./tether.conf and edit.
+# Shell syntax: sourced by the supervisor and read by the bridge.
+
+# --- Telegram ---------------------------------------------------------------
+# Path to a file containing the bot token. Keep it outside the repo, mode 0600.
+TETHER_BOT_TOKEN_FILE="${HOME}/.config/claude-tether/bot-token"
+
+# The single Telegram user id allowed to control the bot. Everyone else gets
+# total silence. This is the whole access model — keep it to one id.
+TETHER_ALLOWED_USER_ID="000000000"
+
+# --- Where the agent may act ------------------------------------------------
+# Colon-separated roots the agent's tools may touch. The validator denies any
+# working directory or write outside these. This is the strongest guarantee in
+# the system — keep it tight.
+TETHER_ALLOWED_ROOTS="${HOME}/projects/my-repo"
+
+# The agent's own git worktree. Destructive git (reset --hard, clean -f) is
+# allowed only inside it, never elsewhere.
+TETHER_WORKTREE="${HOME}/projects/my-repo"
+
+# Branch namespace the agent may push. Anything outside it is refused.
+TETHER_BRANCH_PREFIX="agent/"
+
+# --- Secrets ----------------------------------------------------------------
+# Directory holding the token and user id. The validator makes it unreachable
+# to the agent's tools.
+TETHER_SECRETS_DIR="${HOME}/.config/claude-tether"
+
+# --- Runtime ----------------------------------------------------------------
+# Where request files, the journal, locks, and pids live.
+TETHER_RUNTIME_DIR="${HOME}/.local/state/claude-tether/run"
+TETHER_JOURNAL_DIR="${HOME}/.local/state/claude-tether/journal"
+
+# Backup git remote the agent is allowed to push to (and only this one).
+TETHER_BACKUP_REMOTE="backup"
